@@ -1,0 +1,15 @@
+{
+  "name": "shared-notepad",
+  "version": "1.0.0",
+  "description": "Notepad web dung chung - ai truy cap deu xem va sua duoc cung 1 noi dung",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

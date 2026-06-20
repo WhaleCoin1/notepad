@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notepad | Ghi chú trực tuyến dùng chung</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="menubar" id="menubar">
+  <div class="menu-item" data-menu="file">
+    File
+    <div class="dropdown">
+      <button class="dropdown-item" data-action="new"><span class="ico">📄</span>Mới</button>
+      <button class="dropdown-item" data-action="open"><span class="ico">📂</span>Mở file…</button>
+      <button class="dropdown-item" data-action="save"><span class="ico">💾</span>Lưu xuống máy</button>
+      <button class="dropdown-item" data-action="share"><span class="ico">🔗</span>Chia sẻ liên kết</button>
+      <button class="dropdown-item" data-action="print"><span class="ico">🖨️</span>In</button>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="edit">
+    Edit
+    <div class="dropdown">
+      <button class="dropdown-item" data-action="undo"><span class="ico">↶</span>Hoàn tác</button>
+      <button class="dropdown-item" data-action="redo"><span class="ico">↷</span>Làm lại</button>
+      <div class="dropdown-sep"></div>
+      <button class="dropdown-item" data-action="cut"><span class="ico">✂️</span>Cắt</button>
+      <button class="dropdown-item" data-action="copy"><span class="ico">📋</span>Sao chép</button>
+      <button class="dropdown-item" data-action="paste"><span class="ico">📥</span>Dán</button>
+      <div class="dropdown-sep"></div>
+      <button class="dropdown-item" data-action="clear"><span class="ico">🗑️</span>Xoá hết</button>
+      <button class="dropdown-item" data-action="selectall"><span class="ico">▭</span>Chọn tất cả</button>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="view">
+    View
+    <div class="dropdown">
+      <button class="dropdown-item" data-action="darkmode"><span class="ico">🌙</span>Chế độ tối</button>
+      <button class="dropdown-item" data-action="zoomin"><span class="ico">🔍</span>Phóng to</button>
+      <button class="dropdown-item" data-action="zoomout"><span class="ico">🔎</span>Thu nhỏ</button>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="help">
+    Help
+    <div class="dropdown">
+      <button class="dropdown-item" data-action="about"><span class="ico">ℹ️</span>Giới thiệu</button>
+    </div>
+  </div>
+
+  <div class="sync-status" id="syncStatus">Đang tải…</div>
+</header>
+
+<div class="toolbar">
+  <button class="tool-btn" data-action="open" title="Mở file">📂</button>
+  <button class="tool-btn" data-action="save" title="Lưu xuống máy">💾</button>
+  <button class="tool-btn" data-action="share" title="Chia sẻ liên kết">🔗</button>
+  <span class="tool-sep"></span>
+  <button class="tool-btn" data-action="cut" title="Cắt">✂️</button>
+  <button class="tool-btn" data-action="copy" title="Sao chép">📋</button>
+  <button class="tool-btn" data-action="paste" title="Dán">📥</button>
+  <span class="tool-sep"></span>
+  <button class="tool-btn" data-action="undo" title="Hoàn tác">↶</button>
+  <button class="tool-btn" data-action="redo" title="Làm lại">↷</button>
+  <span class="tool-sep"></span>
+  <button class="tool-btn" data-action="zoomout" title="Thu nhỏ">A−</button>
+  <button class="tool-btn" data-action="zoomin" title="Phóng to">A+</button>
+  <span class="tool-sep"></span>
+  <button class="tool-btn" id="darkModeBtn" data-action="darkmode" title="Chế độ tối">🌙</button>
+</div>
+
+<main class="editor-area">
+  <textarea id="editor" spellcheck="true" placeholder="Viết gì đó… mọi người truy cập trang này đều thấy và sửa được nội dung này."></textarea>
+</main>
+
+<footer class="statusbar">
+  <span id="charCount">0 ký tự</span>
+  <span class="sep">·</span>
+  <span id="wordCount">0 từ</span>
+  <span class="sep">·</span>
+  <span id="lineCount">1 dòng</span>
+  <span class="grow"></span>
+  <span id="lastSaved"></span>
+</footer>
+
+<input type="file" id="fileInput" accept=".txt,.md" style="display:none">
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
